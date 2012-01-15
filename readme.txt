@@ -21,6 +21,9 @@ Plugin by Vladimir Prelovac. Need <a href="http://www.prelovac.com/vladimir/serv
 
 == Changelog ==
 
+= 2.6.3 =
+* Display multiple categories (thanks to Charles Blaxland)
+
 = 2.6.1 =
 * Added support for overriding image title
 * Fixed bug that sometimes prevented overriding the ALT tag
