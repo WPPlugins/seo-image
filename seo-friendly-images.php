@@ -4,7 +4,7 @@
 Plugin Name: SEO Friendly Images
 Plugin URI: http://www.prelovac.com/vladimir/wordpress-plugins/seo-friendly-images
 Description: Automatically adds alt and title attributes to all your images. Improves traffic from search results and makes them W3C/xHTML valid as well.
-Version: 2.6.3
+Version: 2.6.4
 Author: Vladimir Prelovac
 Author URI: http://www.prelovac.com/vladimir
 
@@ -206,7 +206,7 @@ function seo_friendly_images_process($matches) {
 		if (!in_array('title=', $pieces) || $override_title=="on") {
 			$titletext_rep=str_replace("%title", $post->post_title, $titletext_rep);
 			$titletext_rep=str_replace("%name", $source[0], $titletext_rep);
-			$titletext_rep=str_replace("%category", $cats[0]->slug, $titletext_rep);
+			$titletext_rep=str_replace("%category", $cats, $titletext_rep);
 			$titletext_rep=str_replace("%tags", $tags, $titletext_rep);
 			
 		
@@ -230,7 +230,7 @@ function seo_friendly_images_process($matches) {
 		if (!in_array('alt=', $pieces) || $override=="on" ) {
 			$alttext_rep=str_replace("%title", $post->post_title, $alttext_rep);
 			$alttext_rep=str_replace("%name", $source[0], $alttext_rep);
-			$alttext_rep=str_replace("%category", $cats[0]->slug, $alttext_rep);
+			$alttext_rep=str_replace("%category", $cats, $alttext_rep);
 			$alttext_rep=str_replace("%tags", $tags, $alttext_rep);
 			$alttext_rep=str_replace("\"", "", $alttext_rep);
 			$alttext_rep=str_replace("'", "", $alttext_rep);
