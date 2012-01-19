@@ -4,7 +4,7 @@
 Plugin Name: SEO Friendly Images
 Plugin URI: http://www.prelovac.com/vladimir/wordpress-plugins/seo-friendly-images
 Description: Automatically adds alt and title attributes to all your images. Improves traffic from search results and makes them W3C/xHTML valid as well.
-Version: 2.6.4
+Version: 2.6.5
 Author: Vladimir Prelovac
 Author URI: http://www.prelovac.com/vladimir
 
@@ -260,7 +260,7 @@ function seo_friendly_images($content) {
 
 add_filter('the_content', 'seo_friendly_images', 100);
 
-add_action( 'after_plugin_row', 'seo_friendly_images_check_plugin_version' );
+//add_action( 'after_plugin_row', 'seo_friendly_images_check_plugin_version' );
 
 function seo_friendly_images_getinfo()
 {
