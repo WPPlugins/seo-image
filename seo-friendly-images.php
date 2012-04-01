@@ -4,13 +4,13 @@
 Plugin Name: SEO Friendly Images
 Plugin URI: http://www.prelovac.com/vladimir/wordpress-plugins/seo-friendly-images
 Description: Automatically adds alt and title attributes to all your images. Improves traffic from search results and makes them W3C/xHTML valid as well.
-Version: 2.6.5
+Version: 2.7.0
 Author: Vladimir Prelovac
 Author URI: http://www.prelovac.com/vladimir
 
 To-Do: 
-- localization
-- integration module with google xml sitempas to support images sitemap
+- localization (done in premium version)
+- integration module with google xml sitempas to support images sitemap (done in premium version)
 
 
 Copyright 2008  Vladimir Prelovac  vprelovac@gmail.com
@@ -21,11 +21,17 @@ $seo_friendly_images_localversion="2.6";
 $sfi_plugin_url = trailingslashit( get_bloginfo('wpurl') ).PLUGINDIR.'/'. dirname( plugin_basename(__FILE__) );
 function seo_friendly_images_add_pages()
 {
-	add_options_page('SEO Friendly Images options', 'SEO Friendly Images', 8, __FILE__, 'seo_friendly_images_options_page');            
+	add_options_page('SEO Friendly Images options', 'SEO Friendly Images', 'manage_options', __FILE__, 'seo_friendly_images_options_page');    
+	        
 }
 
     
-
+function seo_friendly_images_admin_notice() {
+		
+	  echo '<div class="updated" style="text-align: center;"><p style="font-size:13px">Get the paid version of <a target="_blank" href="http://www.prelovac.com/products/seo-friendly-images">SEO Friendly Images</a> with more features and support. <a target="_blank" href="http://www.prelovac.com/products/seo-friendly-images">Click to learn what is new</a></p><p style="text-align:right"><a href="options-general.php?page=seo-image/seo-friendly-images.php&notice=1">hide</a></p></div>';
+		
+	}
+	
 // Options Page
 function seo_friendly_images_options_page()
 { 
@@ -61,6 +67,15 @@ function seo_friendly_images_options_page()
 		   _e('<div id="message" class="updated fade"><p>' . $msg_status . '</p></div>');
 		
 	} 
+	
+		if (isset($_GET['notice']))
+		{
+		    if ($_GET['notice']==1)
+		      {
+			  
+					  update_option('seo_friendly_images_notice', 1);
+		      }
+		}
 	
 		// Fetch code from DB
 		$alt_text = get_option('seo_friendly_images_alt');
@@ -318,6 +333,9 @@ function seo_friendly_images_install(){
  if(get_option('seo_friendly_images_override_title' == '') || !get_option('seo_friendly_images_override_title')){
     add_option('seo_friendly_images_override_title', 'off');
   }
+  
+  if (!get_option('seo_friendly_images_notice'))
+		  add_action('admin_notices', 'seo_friendly_images_admin_notice');
   
 }
 
