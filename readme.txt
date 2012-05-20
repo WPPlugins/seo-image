@@ -23,6 +23,9 @@ If you like what I do in WordPress, you will also like [ManageWP](http://managew
 
 == Changelog ==
 
+= 2.7.1 =
+* Minor issues fixed (thanks Dewey Bushaw)
+
 = 2.7.0 =
 * Introduced the <a href="http://www.prelovac.com/products/seo-friendly-images">premium version</a>
 
