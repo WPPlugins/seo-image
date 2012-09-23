@@ -23,6 +23,9 @@ If you like what I do in WordPress, you will also like [ManageWP](http://managew
 
 == Changelog ==
 
+= 2.7.2 =
+* Fixed incompatiblity with mapping plugin [Leaflet Maps Marker](http://www.mapsmarker.com)
+
 = 2.7.1 =
 * Minor issues fixed (thanks Dewey Bushaw)
 
