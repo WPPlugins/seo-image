@@ -4,7 +4,7 @@
 Plugin Name: SEO Friendly Images
 Plugin URI: http://www.prelovac.com/vladimir/wordpress-plugins/seo-friendly-images
 Description: Automatically adds alt and title attributes to all your images. Improves traffic from search results and makes them W3C/xHTML valid as well.
-Version: 2.7.2
+Version: 2.7.3
 Author: Vladimir Prelovac
 Author URI: http://www.prelovac.com/vladimir
 
@@ -190,10 +190,10 @@ END;
 			$titletext_rep=str_replace("-", " ", $titletext_rep);
 			//$titletext_rep=ucwords(strtolower($titletext_rep));
 			if (!in_array('title=', $pieces)) {
-				array_push($pieces, ' title=\"' . $titletext_rep . '\"');
+				array_push($pieces, ' title="' . $titletext_rep . '"');
 			} else {
 				$key=array_search('title=',$pieces);
-				$pieces[$key+1]='\"'.$titletext_rep.'\" ';
+				$pieces[$key+1]='"'.$titletext_rep.'" ';
 			}
 		}
 	
@@ -208,10 +208,10 @@ END;
 			$alttext_rep=(str_replace("_", " ", $alttext_rep));
 		
 			if (!in_array('alt=', $pieces)) {
-				array_push($pieces, ' alt=\"' . $alttext_rep . '\"');
+				array_push($pieces, ' alt="' . $alttext_rep . '"');
 			} else {
 				$key=array_search('alt=',$pieces);
-				$pieces[$key+1]='\"'.$alttext_rep.'\" ';
+				$pieces[$key+1]='"'.$alttext_rep.'" ';
 			}
 		}
 		return implode('', $pieces).' /';
