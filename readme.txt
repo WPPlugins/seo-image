@@ -22,9 +22,12 @@ If you like what I do in WordPress, you will also like the [ManageWP](https://ma
 
 == Changelog ==
 
+= 3.0.2 =
+* Fixed warning message
+
 = 3.0.1 =
 * Made clear the plugin works by modyfying the image during output, and not changing images in the post editor or in media library as some people expected
-* Debug notices removed
+* Debug notices
 
 = 3.0 =
 * Major rewrite and optimization of the plugin

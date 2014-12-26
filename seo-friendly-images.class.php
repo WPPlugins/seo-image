@@ -12,7 +12,7 @@ class SEOFriendlyImages {
 	var $process_parameters;
 	
 	function SEOFriendlyImages() {
-		$this->local_version = "3.0";
+		$this->local_version = "3.0.2";
 		$this->plugin_url =  trailingslashit(plugins_url(null, __FILE__));
 		$this->key = 'seo-friendly-images';
 		$this->name = 'SEO Friendly Images';
@@ -825,6 +825,7 @@ class SEOFriendlyImages {
 			$cur_page_id = $post->ID;
 			$found = false;
 			$found_group = null;
+			if (isset( $this->tree["singular"]["page"] )) 
 			foreach ( $this->tree["singular"]["page"] as $key => $group ) {
 				if ( $key != 'options' ) {
 					$found = $found || in_array( $cur_page_id, $group["ids"] );
@@ -848,6 +849,7 @@ class SEOFriendlyImages {
 			$cur_post_id = $post->ID;
 			$found = false;
 			$found_group = null;
+			if (isset( $this->tree["singular"]["post"] )) 
 			foreach ( $this->tree["singular"]["post"] as $key => $group ) {
 				if ( $key != 'options' ) {
 					$found = $found || in_array( $cur_post_id, $group["ids"] );
