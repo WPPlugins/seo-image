@@ -22,6 +22,15 @@ If you like what I do in WordPress, you will also like the [ManageWP](https://ma
 
 == Changelog ==
 
+= 3.0.5 =
+* Fixed XSS issue (credit to Ryan Satterfield)
+
+= 3.0.4 =
+* Fixed default options
+
+= 3.0.3 =
+* Fixed warning messages
+
 = 3.0.2 =
 * Fixed warning message
 

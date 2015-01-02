@@ -7,12 +7,12 @@ class SEOFriendlyImages {
 	var $cap;
 	var $rules;
 
-	var $global;
+
 	var $tree;
 	var $process_parameters;
 	
 	function SEOFriendlyImages() {
-		$this->local_version = "3.0.2";
+		$this->local_version = "3.0.3";
 		$this->plugin_url =  trailingslashit(plugins_url(null, __FILE__));
 		$this->key = 'seo-friendly-images';
 		$this->name = 'SEO Friendly Images';
@@ -30,7 +30,7 @@ class SEOFriendlyImages {
 		$this->add_filters_and_hooks();
 		$options = $this->get_options();
 		$this->rules = $options['rules'];		
-		$this->global = $options['global'];
+		
 		$this->tree = null;
 
 	}
@@ -179,10 +179,14 @@ class SEOFriendlyImages {
 	
 	function handle_settings() {
 		if ( isset( $_POST['submitted'] ) ) {
-		
+			if ( ! wp_verify_nonce( $_POST['_wpnonce'], 'seo-friendly-images' ) ) {
+
+     		die( 'Security check' ); 
+
+			} 
 			$this->rules[0]['domains'] = array( 'all' );			
-			$this->rules[0]['options']['alt'] = ( ! isset( $_POST['default_alt'] ) ? '' : $_POST['default_alt'] );
-			$this->rules[0]['options']['title'] = ( ! isset( $_POST['default_title'] ) ? '' : $_POST['default_title'] );
+			$this->rules[0]['options']['alt'] = strip_tags(( ! isset( $_POST['default_alt'] ) ? '' : $_POST['default_alt'] ));
+			$this->rules[0]['options']['title'] = strip_tags(( ! isset( $_POST['default_title'] ) ? '' : $_POST['default_title'] ));
 			$this->rules[0]['options']['override_alt'] = ( ! isset( $_POST['default_override_alt'] ) ? 'off' : 'on' );
 			$this->rules[0]['options']['override_title'] = ( ! isset( $_POST['default_override_title'] ) ? 'off' : 'on' );
 			$this->rules[0]['options']['strip_extension_title'] = ( ! isset( $_POST['default_strip_extension_title'] ) ? 'off' : 'on' );	
@@ -213,7 +217,8 @@ class SEOFriendlyImages {
 		}
 	
 		$imgpath = $this->plugin_url . '/i';
-		$actionurl = $_SERVER['REQUEST_URI'];
+		$actionurl = esc_url($_SERVER['REQUEST_URI']);
+		$nonce = wp_create_nonce( 'seo-friendly-images' );
 		// Configuration Page
 	?>
 	<div class="wrap">
@@ -235,7 +240,8 @@ class SEOFriendlyImages {
 		<div id="mainblock" class="submit">
 			<div class="dbx-content">
 				<form name="sfiform" action="<?php echo $actionurl; ?>" method="post">
-					<input type="hidden" name="submitted" value="1" />		 
+					<input type="hidden" name="submitted" value="1" />	
+					<input type="hidden" id="_wpnonce" name="_wpnonce" value="<?php echo $nonce ?>" />	 
 					<p><?php _e( 'SEO Friendly Images automatically adds ALT and Title attributes to all your images in all your posts. Default options are usually good but you can change them below.', 'seo-friendly-images' ); ?></p>						 
 				<p><strong>Note: The plugin works by modyfying the image HTML output on the frontend of your site, no changes are made to images in your media library or while editing the post. See <a href="https://wordpress.org/support/topic/it-does-work-you-just-wont-see-it-in-the-backend">more info here</a>.</strong></p>
 					<p><?php _e( 'Plugin supports several special tags:', 'seo-friendly-images' ); ?></p>
@@ -260,12 +266,12 @@ class SEOFriendlyImages {
 					<div id="defualt_settings" style="width:710px;" class="settings">
 						<div id="default_alt_div">
 							<label class="line" for="default_alt"><?php _e( 'Image <b>ALT</b> attribute:', 'seo-friendly-images' ); ?></label>
-							<input class="regular-text" type="text" id="default_alt" name="default_alt" value="<?php echo $form[0]['options']['alt']; ?>" />
+							<input class="regular-text" type="text" id="default_alt" name="default_alt" value="<?php echo htmlspecialchars($form[0]['options']['alt']); ?>" />
 							<span class="description"><?php _e( 'example: %name %title', 'seo-friendly-images' ); ?></span>
 						</div>
 						<div id="default_title_div">
 							<label class="line" for="default_title"><?php _e( 'Image <b>TITLE</b> attribute:', 'seo-friendly-images' ); ?></label>
-							<input class="regular-text" type="text" id="default_title" name="default_title" value="<?php echo $form[0]['options']['title']; ?>" />
+							<input class="regular-text" type="text" id="default_title" name="default_title" value="<?php echo htmlspecialchars($form[0]['options']['title']); ?>" />
 							<span class="description"><?php _e( 'example: %name photo', 'seo-friendly-images' ); ?></span>
 						</div>
 						<div id="default_override_div">
@@ -290,7 +296,8 @@ class SEOFriendlyImages {
 					</div>
 				</div>
 				</div>
-					<?php for ( $i = 1; $i < count( $form ) - 1; $i++ ): ?>
+					<?php if (isset($form))
+					for ( $i = 1; $i < count( $form ) - 1; $i++ ): ?>
 					<script type="text/javascript">
 					jQuery( document ).ready( function( $){
 						load_js(<?php echo $i; ?>, true );
@@ -489,16 +496,14 @@ class SEOFriendlyImages {
 	</div>
 	<?php	
 	}
-	
-
-	
+		
 	function handle_about() {
 		global $wp_version;
 		
 		$upd_msg = "";
 		
-		$actionurl = $_SERVER['REQUEST_URI'];
-		$nonce = wp_create_nonce( 'seo-smart-links' );
+		
+		
 		
 		$imgpath = $this->plugin_url . '/i';
 		$lic_msg = '<p>Welcome to ' . $this->name . '.</p><p>Thank you for using my plugin, if you find it useful please <a href="https://wordpress.org/plugins/seo-image/">rate it</a>.</p>';
@@ -523,12 +528,8 @@ class SEOFriendlyImages {
 			<div class="dbx-content">				
 				<h2><?php _e( 'About', 'seo-friendly-images' ); ?></h2>
 				<br />
-				<form name="SEOLinks_about" action="$actionurl" method="post">
-					<input type="hidden" id="_wpnonce" name="_wpnonce" value="$nonce" />
-					<input type="hidden" name="submitted" value="1" /> 			
 					<?php echo $lic_msg; ?>
 					<?php echo __( 'Version:', 'seo-friendly-images' ) . $this->local_version; ?> <?php echo $upd_msg; ?>
-				</form>
 			</div>   
 		</div>
 		<h5><?php _e( 'Another fine WordPress plugin by', 'seo-friendly-images' ); ?> <a href="http://www.prelovac.com/vladimir/">Vladimir Prelovac</a></h5>
@@ -670,6 +671,7 @@ class SEOFriendlyImages {
 			$cur_category_id = get_cat_id( single_cat_title("",false ) );
 			$found = false;
 			$found_group = null;
+			if (isset( $this->tree["archive"]["category"])) 
 			foreach ( $this->tree["archive"]["category"] as $key => $group ) {
 				if ( $key != 'options' ) {
 					$found = $found || in_array( $cur_category_id, $group["ids"] );
@@ -697,6 +699,7 @@ class SEOFriendlyImages {
 			}
 			$found = false;
 			$found_group = null;
+			if (isset($this->tree["archive"]["tag"]))
 			foreach ( $this->tree["archive"]["tag"] as $key => $group ) {
 				if ( $key != 'options' ) {
 					$found = $found || in_array( $cur_tag_id, $group["ids"] );
@@ -719,6 +722,7 @@ class SEOFriendlyImages {
 			$cur_taxonomy_id = $term->term_id;
 			$found = false;
 			$found_group = null;
+			if (isset( $this->tree["archive"]["taxonomy"]))
 			foreach ( $this->tree["archive"]["taxonomy"] as $key => $group ) {
 				if ( $key != 'options' ) {
 					$found = $found || in_array( $cur_taxonomy_id, $group["ids"] );
@@ -741,6 +745,7 @@ class SEOFriendlyImages {
 			$cur_author_id = $term->ID;
 			$found = false;
 			$found_group = null;
+			if (isset($this->tree["archive"]["author"]))
 			foreach ( $this->tree["archive"]["author"] as $key => $group ) {
 				if ( $key != 'options' ) {
 					$found = $found || in_array( $cur_author_id, $group["ids"] );
@@ -803,6 +808,7 @@ class SEOFriendlyImages {
 			$cur_attachment_id = $post->ID;
 			$found = false;
 			$found_group = null;
+			if (isset( $this->tree["singular"]["attachment"]))
 			foreach ( $this->tree["singular"]["attachment"] as $key => $group ) {
 				if ( $key != 'options' ) {
 					$found = $found || in_array( $cur_attachment_id, $group["ids"] );
@@ -875,7 +881,7 @@ class SEOFriendlyImages {
 	function seo_friendly_images( $content ) {
 		$options = $this->get_proper_options();
 		
-		if ( $options["enable"] == 'on' ) {
+
 			$this->process_parameters['alt'] = $options['alt'];
 			$this->process_parameters['title'] = $options['title'];
 			$this->process_parameters['override_alt'] = $options['override_alt'];
@@ -884,15 +890,14 @@ class SEOFriendlyImages {
 			$replaced = preg_replace_callback( '/<img[^>]+/', array( $this, 'seo_friendly_images_process' ), $content, 20 );
 			
 			return $replaced;
-		}
+	
 		
 		return $content;
 	}
 	
 	function seo_friendly_images_featured( $html ) {
 		$options = $this->get_proper_options();
-		
-		if ( $options["enable"] == 'on' ) {
+
 			$this->process_parameters['alt'] = $options['alt'];
 			$this->process_parameters['title'] = $options['title'];
 			$this->process_parameters['override_alt'] = $options['override_alt'];
@@ -900,7 +905,6 @@ class SEOFriendlyImages {
 			$this->process_parameters['strip_extension_title'] = $options['strip_extension_title'];
 			$replaced = preg_replace_callback( '/<img[^>]+/', array( $this, 'seo_friendly_images_process' ), $html );
 			return $replaced;
-		}
 		
 		return $html;
 	}
@@ -943,7 +947,7 @@ class SEOFriendlyImages {
 		
 		$saved = get_option( $this->key );
 		
-		if (!empty($saved)) {
+		if (!empty($options['rules'])) {
 			foreach ($options['rules'] as $key => $option)
 				if (!isset($saved['rules'][$key]))
 					$saved['rules'][$key] = $option;
